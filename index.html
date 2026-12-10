@@ -1,61 +1,51 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cartelera Digital ECOACERO</title>
+<meta charset="UTF-8">
 
-    <style>
+<title>Cartelera Digital ECOACERO</title>
 
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-        }
+<style>
 
-        body{
-            background:black;
-            overflow:hidden;
-            height:100vh;
-            width:100vw;
-        }
+body{
+    margin:0;
+    background:#000;
+    color:white;
+    font-family:Arial, sans-serif;
 
-        #slide{
-            width:100%;
-            height:100%;
-            object-fit:contain;
-        }
+    display:flex;
+    justify-content:center;
+    align-items:center;
 
-    </style>
+    height:100vh;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    font-size:60px;
+}
+
+p{
+    font-size:30px;
+}
+
+</style>
 
 </head>
 <body>
 
-    <img id="slide" src="slides/001_Bienvenida.png">
+<div class="container">
 
-    <script>
+<h1>ECOACERO</h1>
 
-        const slides = [
-            "slides/001_Bienvenida.png",
-            "slides/002_Seguridad.png",
-            "slides/003_Cumpleaneros.png"
-        ];
+<p>Cartelera Digital</p>
 
-        let current = 0;
+<p>Prueba de Concepto</p>
 
-        setInterval(() => {
-
-            current++;
-
-            if(current >= slides.length){
-                current = 0;
-            }
-
-            document.getElementById('slide').src = slides[current];
-
-        }, 15000);
-
-    </script>
+</div>
 
 </body>
 </html>

@@ -1,60 +1,14 @@
 <!DOCTYPE html>
-<html lang="es">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Cartelera Digital ECOACERO</title>
-
-<style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-body{
-    background:#000;
-    overflow:hidden;
-}
-
-#slide{
-    width:100vw;
-    height:100vh;
-    object-fit:contain;
-}
-
-</style>
-
+    <meta charset="UTF-8">
+    <title>ECOACERO TV TEST</title>
 </head>
-<body>
+<body style="margin:0;background:black;">
 
-<img id="slide" src="Slides/001.png">
-
-<script>
-
-const slides = [
-    "Slides/001.png",
-    "Slides/002.png",
-    "Slides/003.png"
-];
-
-let current = 0;
-
-setInterval(() => {
-
-    current++;
-
-    if(current >= slides.length){
-        current = 0;
-    }
-
-    document.getElementById("slide").src = slides[current];
-
-}, 10000);
-
-</script>
+<img
+    src="https://reynaldogd.github.io/ecoacero-tv-player/Slides/001.png"
+    style="width:100vw;height:100vh;object-fit:contain;">
 
 </body>
 </html>

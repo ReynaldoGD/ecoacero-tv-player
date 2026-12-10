@@ -17,16 +17,18 @@
 }
 
 body{
-    background:black;
     overflow:hidden;
-    font-family:'Segoe UI', Arial, sans-serif;
+    background:black;
+    font-family:'Segoe UI', sans-serif;
     cursor:none;
 }
 
-/* Diapositiva */
+/* Fondo desenfocado */
 
-#slide{
+#bg{
+
     position:fixed;
+
     top:0;
     left:0;
 
@@ -35,104 +37,110 @@ body{
 
     object-fit:cover;
 
-    opacity:1;
+    filter:blur(30px);
+
+    transform:scale(1.2);
+
+    opacity:.35;
 
     transition:opacity 2s ease;
+
 }
 
-/* Overlay superior */
+/* Imagen principal */
 
-.top-bar{
+#slide{
 
-    position:absolute;
+    position:fixed;
 
     top:0;
     left:0;
-    right:0;
 
-    height:70px;
+    width:100vw;
+    height:100vh;
 
-    display:flex;
+    object-fit:contain;
 
-    justify-content:space-between;
-    align-items:center;
+    transition:opacity 2s ease;
 
-    padding:0 40px;
-
-    background:linear-gradient(
-        to bottom,
-        rgba(0,0,0,0.75),
-        rgba(0,0,0,0)
-    );
-
-    z-index:1000;
 }
 
-/* Logo o nombre */
+/* Logo */
 
 .brand{
 
+    position:fixed;
+
+    top:25px;
+
+    left:35px;
+
+    z-index:1000;
+
     color:white;
 
-    font-size:34px;
+    font-size:36px;
 
     font-weight:700;
 
     letter-spacing:3px;
 
-    text-shadow:0 2px 10px rgba(0,0,0,0.5);
+    text-shadow:0 2px 10px rgba(0,0,0,.6);
+
+    opacity:.9;
+
 }
 
 /* Fecha y hora */
 
 #clock{
 
+    position:fixed;
+
+    top:25px;
+
+    right:35px;
+
+    z-index:1000;
+
     color:white;
 
-    font-size:24px;
+    padding:12px 20px;
+
+    border-radius:12px;
+
+    font-size:22px;
 
     font-weight:600;
 
-    padding:8px 15px;
-
-    border-radius:10px;
+    background:rgba(0,0,0,.30);
 
     backdrop-filter:blur(4px);
 
-    background:rgba(0,0,0,0.25);
+    text-shadow:0 2px 10px rgba(0,0,0,.6);
 
-    text-shadow:0 2px 10px rgba(0,0,0,0.5);
 }
 
 /* Pie */
 
-.bottom-bar{
+.footer{
 
-    position:absolute;
+    position:fixed;
 
-    bottom:0;
-    left:0;
-    right:0;
+    bottom:20px;
 
-    height:50px;
+    left:35px;
 
-    display:flex;
-
-    align-items:center;
-
-    padding-left:25px;
+    z-index:1000;
 
     color:white;
 
     font-size:18px;
 
-    background:linear-gradient(
-        to top,
-        rgba(0,0,0,0.65),
-        rgba(0,0,0,0)
-    );
+    opacity:.85;
 
-    z-index:1000;
+    text-shadow:0 2px 10px rgba(0,0,0,.6);
+
 }
 
 </style>
@@ -141,19 +149,16 @@ body{
 
 <body>
 
+<img id="bg">
 <img id="slide">
 
-<div class="top-bar">
-
-    <div class="brand">
-        ECOACERO
-    </div>
-
-    <div id="clock"></div>
-
+<div class="brand">
+    ECOACERO
 </div>
 
-<div class="bottom-bar">
+<div id="clock"></div>
+
+<div class="footer">
     Cartelera Digital Corporativa
 </div>
 
@@ -165,14 +170,16 @@ let duration = 15000;
 
 async function loadConfig(){
 
-    const response = await fetch("config.json");
+    const response = await fetch('config.json');
+
     const config = await response.json();
 
     slides = config.slides;
 
     duration = config.slideDuration * 1000;
 
-    document.getElementById("slide").src = slides[0];
+    document.getElementById('slide').src = slides[0];
+    document.getElementById('bg').src = slides[0];
 
     setInterval(nextSlide, duration);
 
@@ -186,9 +193,11 @@ async function loadConfig(){
 
 function nextSlide(){
 
-    const image = document.getElementById("slide");
+    const slide = document.getElementById('slide');
+    const bg = document.getElementById('bg');
 
-    image.style.opacity = 0;
+    slide.style.opacity = 0;
+    bg.style.opacity = 0;
 
     setTimeout(() => {
 
@@ -200,9 +209,11 @@ function nextSlide(){
 
         }
 
-        image.src = slides[current];
+        slide.src = slides[current];
+        bg.src = slides[current];
 
-        image.style.opacity = 1;
+        slide.style.opacity = 1;
+        bg.style.opacity = .35;
 
     },1000);
 
@@ -212,18 +223,12 @@ function updateClock(){
 
     const now = new Date();
 
-    const options = {
-        day:'2-digit',
-        month:'2-digit',
-        year:'numeric'
-    };
-
-    const date = now.toLocaleDateString('es-DO', options);
+    const date = now.toLocaleDateString('es-DO');
 
     const time = now.toLocaleTimeString('es-DO');
 
-    document.getElementById("clock").innerHTML =
-        `${date} ${time}`;
+    document.getElementById('clock').innerHTML =
+        `${date} &nbsp;&nbsp; ${time}`;
 
 }
 

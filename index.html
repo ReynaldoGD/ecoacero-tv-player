@@ -1,14 +1,181 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>ECOACERO TV TEST</title>
-</head>
-<body style="margin:0;background:black;">
 
-<img
-    src="https://reynaldogd.github.io/ecoacero-tv-player/Slides/001.png"
-    style="width:100vw;height:100vh;object-fit:contain;">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cartelera Digital ECOACERO</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    cursor:none;
+}
+
+#slide{
+    position:absolute;
+    width:100vw;
+    height:100vh;
+    object-fit:contain;
+    opacity:1;
+    transition:opacity 1s ease-in-out;
+}
+
+.header{
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+
+    height:60px;
+
+    background:rgba(0,0,0,.6);
+
+    color:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 20px;
+
+    z-index:100;
+}
+
+.footer{
+
+    position:absolute;
+
+    bottom:0;
+
+    left:0;
+
+    right:0;
+
+    height:40px;
+
+    background:rgba(0,0,0,.6);
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    padding-left:20px;
+
+    z-index:100;
+}
+
+#clock{
+    font-size:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <div>
+        ECOACERO
+    </div>
+
+    <div id="clock"></div>
+
+</div>
+
+<img id="slide">
+
+<div class="footer">
+
+    Cartelera Digital ECOACERO
+
+</div>
+
+<script>
+
+let slides = [];
+let current = 0;
+let duration = 15000;
+
+async function loadConfig(){
+
+    const response = await fetch('config.json');
+
+    const config = await response.json();
+
+    duration = config.slideDuration * 1000;
+
+    slides = config.slides;
+
+    startPlayer();
+
+    setTimeout(() => {
+        location.reload();
+    }, config.refreshInterval * 1000);
+}
+
+function startPlayer(){
+
+    const image = document.getElementById('slide');
+
+    image.src = slides[0];
+
+    setInterval(() => {
+
+        image.style.opacity = 0;
+
+        setTimeout(() => {
+
+            current++;
+
+            if(current >= slides.length){
+                current = 0;
+            }
+
+            image.src = slides[current];
+
+            image.style.opacity = 1;
+
+        },1000);
+
+    },duration);
+
+}
+
+function updateClock(){
+
+    const now = new Date();
+
+    document.getElementById('clock').innerHTML =
+        now.toLocaleDateString('es-DO') +
+        ' ' +
+        now.toLocaleTimeString('es-DO');
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+loadConfig();
+
+</script>
 
 </body>
 </html>

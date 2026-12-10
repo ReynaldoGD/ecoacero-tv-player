@@ -1,1 +1,9 @@
-
+{
+    "slideDuration": 15,
+    "refreshInterval": 300,
+    "slides": [
+        "Slides/001.png",
+        "Slides/002.png",
+        "Slides/003.png"
+    ]
+}

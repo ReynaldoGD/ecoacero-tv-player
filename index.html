@@ -2,34 +2,27 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Cartelera Digital ECOACERO</title>
 
 <style>
 
-body{
+*{
     margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
     background:#000;
-    color:white;
-    font-family:Arial, sans-serif;
+    overflow:hidden;
+}
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
+#slide{
+    width:100vw;
     height:100vh;
-}
-
-.container{
-    text-align:center;
-}
-
-h1{
-    font-size:60px;
-}
-
-p{
-    font-size:30px;
+    object-fit:contain;
 }
 
 </style>
@@ -37,15 +30,31 @@ p{
 </head>
 <body>
 
-<div class="container">
+<img id="slide" src="Slides/001.png">
 
-<h1>ECOACERO</h1>
+<script>
 
-<p>Cartelera Digital</p>
+const slides = [
+    "Slides/001.png",
+    "Slides/002.png",
+    "Slides/003.png"
+];
 
-<p>Prueba de Concepto</p>
+let current = 0;
 
-</div>
+setInterval(() => {
+
+    current++;
+
+    if(current >= slides.length){
+        current = 0;
+    }
+
+    document.getElementById("slide").src = slides[current];
+
+}, 10000);
+
+</script>
 
 </body>
 </html>
